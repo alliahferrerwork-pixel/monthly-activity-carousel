@@ -245,8 +245,6 @@
     ];
 
     const track = document.getElementById("monthTrack");
-    const previous = document.getElementById("previous");
-    const next = document.getElementById("next");
     const yearFilter = document.getElementById("yearFilter");
 
     function renderCards() {
@@ -282,19 +280,9 @@
     function updateArrows() {
       const maxScroll = track.scrollWidth - track.clientWidth;
       const hasOverflow = maxScroll > 2;
-      previous.disabled = !hasOverflow || track.scrollLeft <= 2;
-      next.disabled = !hasOverflow || track.scrollLeft >= maxScroll - 2;
-    }
-
-    function move(direction) {
-      const firstCard = track.querySelector(".card");
-      const step = firstCard ? firstCard.getBoundingClientRect().width + 16 : 296;
-      track.scrollBy({ left: direction * step, behavior: "smooth" });
     }
 
     yearFilter.addEventListener("change", renderCards);
-    previous.addEventListener("click", () => move(-1));
-    next.addEventListener("click", () => move(1));
     track.addEventListener("scroll", updateArrows, { passive: true });
     window.addEventListener("resize", updateArrows);
 
